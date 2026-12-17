@@ -1,0 +1,63 @@
+{
+  "name": "ratecall",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Find a household's open utility rate case, estimate the change on their own bill, and get them to the hearing or comment form before the deadline.",
+  "license": "AGPL-3.0-or-later",
+  "author": "Joel Stain Lobo",
+  "homepage": "https://github.com/lobojoel2003/Ratecall#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lobojoel2003/Ratecall.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lobojoel2003/Ratecall/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "packageManager": "npm@10.9.2",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @ratecall/server & npm run dev --workspace @ratecall/web",
+    "dev:web": "npm run dev --workspace @ratecall/web",
+    "dev:server": "npm run dev --workspace @ratecall/server",
+    "build": "node scripts/build-info.mjs && npm run build --workspace @ratecall/web && npm run build --workspace @ratecall/server",
+    "build:static": "node scripts/build-info.mjs && npm run build:static --workspace @ratecall/web",
+    "start": "node apps/server/dist/main.js serve",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "db:migrate": "npm run cli --workspace @ratecall/server -- migrate",
+    "db:seed": "npm run cli --workspace @ratecall/server -- seed --demo",
+    "watch:dockets": "npm run cli --workspace @ratecall/server -- watch --once",
+    "sample-bill": "node scripts/make-sample-bill.mjs",
+    "version:bump": "node scripts/bump-version.mjs",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "~1.63.0",
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^4.1.12",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "pdf-lib": "^1.17.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^4.1.12"
+  }
+}
