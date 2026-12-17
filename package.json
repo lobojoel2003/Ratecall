@@ -56,7 +56,7 @@
     "pdf-lib": "^1.17.1",
     "prettier": "^3.10.3",
     "tsx": "^4.23.16",
-    "typescript": "^5.9.3",
+    "typescript": "^7.0.2",
     "typescript-eslint": "^8.76.0",
     "vitest": "^4.1.12"
   }
