@@ -1,0 +1,5 @@
+zip,eiaid,utility_name,state,service_type,ownership,comm_rate,ind_rate,res_rate
+53703,99901,Example River Power Co.,WI,Bundled,Investor Owned,0.12,0.09,0.16
+53704,99901,Example River Power Co.,WI,Bundled,Investor Owned,0.12,0.09,0.16
+53901,99902,"Lakeside Electric Cooperative, Inc.",WI,Bundled,Cooperative,0.13,0.1,0.17
+bad,99903,Broken Row,WI,Bundled,Cooperative,0,0,0

@@ -1,0 +1,113 @@
+{
+  "utilities": [
+    {
+      "id": "example-river-power",
+      "name": "Example River Power",
+      "shortName": "Example River",
+      "state": "WI",
+      "services": ["electric"],
+      "eiaId": 99901,
+      "residentialCustomers": 410000
+    }
+  ],
+  "serviceAreas": [
+    {
+      "utilityId": "example-river-power",
+      "zipPrefix": "537"
+    },
+    {
+      "utilityId": "example-river-power",
+      "zipPrefix": "53901"
+    }
+  ],
+  "cases": [
+    {
+      "id": "example-river-power-2027",
+      "utilityId": "example-river-power",
+      "state": "WI",
+      "service": "electric",
+      "docketNumber": "EXAMPLE-UR-101",
+      "title": "Application to adjust electric rates (fictional example)",
+      "status": "filed",
+      "summary": "This is a made-up case that shows the file format. Example River Power asks for $84 million more a year, mostly for grid upgrades and a higher profit rate.",
+      "requestedIncreaseUsd": 84000000,
+      "requestedPercent": 6.9,
+      "customersAffected": 410000,
+      "filedOn": "2027-03-01",
+      "hearings": [
+        {
+          "kind": "public",
+          "startsAt": "2027-05-12T18:00:00-05:00",
+          "location": "Online public hearing",
+          "notes": "Anyone may speak for up to three minutes."
+        }
+      ],
+      "commentDeadline": "2027-05-19T16:30:00-05:00",
+      "decisionExpected": "2027-11-15",
+      "drivers": [
+        {
+          "label": "Grid upgrades",
+          "amountUsd": 51000000,
+          "plain": "Replacing old lines and transformers."
+        },
+        {
+          "label": "Higher profit rate",
+          "amountUsd": 33000000,
+          "plain": "Return on equity from 9.8% to 10.4%."
+        }
+      ],
+      "phases": [
+        {
+          "label": "New rates",
+          "effective": "2028-01-01",
+          "amountUsd": 84000000
+        }
+      ],
+      "tariffs": [
+        {
+          "rateClass": "Rg-1",
+          "label": "Residential",
+          "aliases": ["Residential", "Rg-1", "Rg1"],
+          "unit": "kWh",
+          "typicalMonthlyUsage": 650,
+          "current": {
+            "customerCharge": 19,
+            "blocks": [
+              {
+                "upTo": null,
+                "rate": 0.1412
+              }
+            ]
+          },
+          "proposed": {
+            "customerCharge": 22,
+            "blocks": [
+              {
+                "upTo": null,
+                "rate": 0.1488
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "filings": [
+    {
+      "id": "example-river-power-2027-application",
+      "caseId": "example-river-power-2027",
+      "filedOn": "2027-03-01",
+      "title": "Application to adjust electric rates",
+      "filer": "Example River Power",
+      "kind": "application"
+    }
+  ],
+  "sources": [
+    {
+      "caseId": "example-river-power-2027",
+      "adapter": "rss",
+      "docket": "EXAMPLE-UR-101",
+      "url": "https://efiling.example.gov/dockets/EXAMPLE-UR-101/feed.xml"
+    }
+  ]
+}
