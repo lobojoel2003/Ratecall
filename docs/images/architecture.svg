@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="Inter, system-ui, sans-serif">
+  <rect width="960" height="420" rx="20" fill="#f6f3ec"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#5b6478"/></marker>
+  </defs>
+  <g font-size="13" fill="#111a2e">
+    <!-- Browser -->
+    <rect x="30" y="40" width="270" height="340" rx="16" fill="#fff" stroke="#e2dccd"/>
+    <text x="50" y="72" font-size="15" font-weight="700">Browser (AGPL-3.0)</text>
+    <rect x="50" y="90" width="230" height="56" rx="10" fill="#fff4d1"/>
+    <text x="64" y="114" font-weight="600">apps/web · React</text>
+    <text x="64" y="134" fill="#5b6478">lookup · case page · comment</text>
+    <rect x="50" y="160" width="230" height="56" rx="10" fill="#fff4d1"/>
+    <text x="64" y="184" font-weight="600">pdf.js bill reader</text>
+    <text x="64" y="204" fill="#5b6478">bill never leaves the device</text>
+    <rect x="50" y="230" width="230" height="56" rx="10" fill="#e6eeff"/>
+    <text x="64" y="254" font-weight="600">packages/core</text>
+    <text x="64" y="274" fill="#5b6478">estimates · parser · comments</text>
+    <text x="50" y="320" fill="#5b6478">Static demo build: no server,</text>
+    <text x="50" y="340" fill="#5b6478">sample data bundled (GitHub Pages)</text>
+
+    <!-- Server -->
+    <rect x="345" y="40" width="270" height="340" rx="16" fill="#fff" stroke="#e2dccd"/>
+    <text x="365" y="72" font-size="15" font-weight="700">Server (AGPL-3.0)</text>
+    <rect x="365" y="90" width="230" height="56" rx="10" fill="#fff4d1"/>
+    <text x="379" y="114" font-weight="600">apps/server · Hono API</text>
+    <text x="379" y="134" fill="#5b6478">/api/lookup · cases · alerts</text>
+    <rect x="365" y="160" width="230" height="56" rx="10" fill="#e6eeff"/>
+    <text x="379" y="184" font-weight="600">Postgres</text>
+    <text x="379" y="204" fill="#5b6478">cases · filings · subscriptions</text>
+    <rect x="365" y="230" width="230" height="56" rx="10" fill="#fff4d1"/>
+    <text x="379" y="254" font-weight="600">Docket watcher</text>
+    <text x="379" y="274" fill="#5b6478">baseline, classify, notify once</text>
+    <rect x="365" y="300" width="230" height="56" rx="10" fill="#f6f3ec" stroke="#e2dccd"/>
+    <text x="379" y="324" font-weight="600">SMTP</text>
+    <text x="379" y="344" fill="#5b6478">double opt-in · one-click stop</text>
+
+    <!-- Scrapers -->
+    <rect x="660" y="40" width="270" height="340" rx="16" fill="#fff" stroke="#e2dccd"/>
+    <text x="680" y="72" font-size="15" font-weight="700">Scrapers (Apache-2.0)</text>
+    <rect x="680" y="90" width="230" height="56" rx="10" fill="#e3f5ea"/>
+    <text x="694" y="114" font-weight="600">packages/scrapers</text>
+    <text x="694" y="134" fill="#5b6478">RSS/Atom · HTML table adapters</text>
+    <rect x="680" y="160" width="230" height="56" rx="10" fill="#e3f5ea"/>
+    <text x="694" y="184" font-weight="600">Polite fetcher</text>
+    <text x="694" y="204" fill="#5b6478">robots.txt · ETag · backoff</text>
+    <rect x="680" y="230" width="230" height="126" rx="10" fill="#f6f3ec" stroke="#e2dccd"/>
+    <text x="694" y="254" font-weight="600">Commission e-filing systems</text>
+    <text x="694" y="276" fill="#5b6478">public dockets in each state</text>
+    <text x="694" y="306" font-weight="600">Curated case files</text>
+    <text x="694" y="328" fill="#5b6478">data/cases/*.json, checked in CI</text>
+  </g>
+  <g stroke="#5b6478" stroke-width="2" fill="none">
+    <path d="M280 118 H365" marker-end="url(#a)"/>
+    <path d="M480 146 V160" marker-end="url(#a)"/>
+    <path d="M480 230 V216" marker-end="url(#a)"/>
+    <path d="M480 286 V300" marker-end="url(#a)"/>
+    <path d="M680 188 C 640 188, 640 258, 595 258" marker-end="url(#a)"/>
+    <path d="M795 230 V216" marker-end="url(#a)"/>
+    <path d="M680 316 C 630 316, 650 196, 595 196" marker-end="url(#a)" stroke-dasharray="5 5"/>
+  </g>
+</svg>
