@@ -681,9 +681,15 @@ input[type='range'] {
 .case-card__deadline {
   margin: 0;
   font-size: 0.9rem;
+  color: var(--ink-2);
+}
+.case-card__deadline--urgent {
   color: var(--urgent);
 }
-.case-card__deadline.is-closed {
+.case-card__deadline--soon {
+  color: var(--volt-ink);
+}
+.case-card__deadline--closed {
   color: var(--muted);
 }
 .case-card__meta {

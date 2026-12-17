@@ -121,7 +121,13 @@ function CaseView({ detail }: { detail: RateCaseDetail }) {
             )}
             {hearing && (
               <Countdown
-                label={hearing.kind === 'public' ? 'Next public hearing' : 'Evidentiary hearing'}
+                label={
+                  hearing.kind === 'public'
+                    ? new Date(hearing.startsAt) > now
+                      ? 'Next public hearing'
+                      : 'Public hearing'
+                    : 'Evidentiary hearing'
+                }
                 target={hearing.startsAt}
                 timeZone={tz}
                 pastLabel="Hearing held"

@@ -1,5 +1,6 @@
 import {
   commentsOpen,
+  countdown,
   formatDateTime,
   formatUsd,
   formatUsdLarge,
@@ -27,6 +28,7 @@ export function StatusPill({ status }: { status: RateCaseDetail['status'] }) {
 export function CaseCard({ detail, now }: { detail: RateCaseDetail; now: Date }) {
   const impact = typicalImpact(detail);
   const open = commentsOpen(detail, now);
+  const urgency = detail.commentDeadline ? countdown(detail.commentDeadline, now).urgency : 'later';
   return (
     <article className={`case-card case-card--${detail.service}`}>
       <div className="case-card__top">
@@ -44,7 +46,7 @@ export function CaseCard({ detail, now }: { detail: RateCaseDetail; now: Date })
           About <strong>{formatUsd(impact.monthlyChange)}</strong> a month for a typical home
         </p>
       )}
-      <p className={`case-card__deadline${open ? '' : ' is-closed'}`}>
+      <p className={`case-card__deadline case-card__deadline--${open ? urgency : 'closed'}`}>
         {detail.commentDeadline ? (
           open ? (
             <>
