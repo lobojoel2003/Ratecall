@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic fixture: a docket feed shaped like those many e-filing systems publish. -->
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Docket 26AL-0347G filings</title>
+    <link>https://efiling.example.gov/dockets/26AL-0347G</link>
+    <description>New documents in docket 26AL-0347G</description>
+    <item>
+      <title>Recommended Decision of Administrative Law Judge Approving a $61 Million Increase</title>
+      <link>https://efiling.example.gov/documents/9001</link>
+      <pubDate>Mon, 14 Dec 2026 16:02:00 -0700</pubDate>
+      <dc:creator>Administrative Law Judge</dc:creator>
+    </item>
+    <item>
+      <title>Transcript of Public Comment Hearing</title>
+      <link>https://efiling.example.gov/documents/8890</link>
+      <pubDate>Thu, 05 Nov 2026 09:15:00 -0700</pubDate>
+      <dc:creator>Commission</dc:creator>
+    </item>
+    <item>
+      <title>Answer Testimony of Commission Staff &amp; Exhibits</title>
+      <link>https://efiling.example.gov/documents/8302</link>
+      <pubDate>Tue, 01 Sep 2026 12:00:00 -0700</pubDate>
+      <dc:creator>Commission Staff</dc:creator>
+    </item>
+    <item>
+      <title>Transcript of Public Comment Hearing</title>
+      <link>https://efiling.example.gov/documents/8890</link>
+      <pubDate>Thu, 05 Nov 2026 09:15:00 -0700</pubDate>
+      <dc:creator>Commission</dc:creator>
+    </item>
+  </channel>
+</rss>

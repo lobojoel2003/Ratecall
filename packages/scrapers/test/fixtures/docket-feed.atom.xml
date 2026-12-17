@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Synthetic fixture: an Atom docket feed. -->
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Case R-2026-3061275</title>
+  <id>urn:example:docket:R-2026-3061275</id>
+  <updated>2026-12-11T15:00:00Z</updated>
+  <entry>
+    <title>Joint Petition for Approval of Settlement</title>
+    <id>urn:example:doc:551</id>
+    <link rel="alternate" href="https://puc.example.gov/docs/551.pdf"/>
+    <published>2026-12-09T14:30:00Z</published>
+    <updated>2026-12-09T14:30:00Z</updated>
+    <author><name>Settling Parties</name></author>
+  </entry>
+  <entry>
+    <title>Final Order Approving Settlement</title>
+    <id>urn:example:doc:612</id>
+    <link href="https://puc.example.gov/docs/612.pdf"/>
+    <updated>2026-12-11T15:00:00Z</updated>
+    <author><name>Commission</name></author>
+  </entry>
+</feed>
