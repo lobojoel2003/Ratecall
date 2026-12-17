@@ -1,0 +1,53 @@
+# Local stack: Postgres, the app, the docket watcher and Mailpit to read alert emails.
+#   docker compose up --build
+# App: http://localhost:8787 · Mail: http://localhost:8025
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ratecall
+      POSTGRES_PASSWORD: ratecall
+      POSTGRES_DB: ratecall
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ratecall']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    image: ratecall:local
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://ratecall:ratecall@db:5432/ratecall
+      PUBLIC_URL: http://localhost:8787
+      SMTP_URL: smtp://mailpit:1025
+      MAIL_FROM: Ratecall <alerts@ratecall.local>
+      RATECALL_DEMO: 'true'
+    ports:
+      - '8787:8787'
+
+  watcher:
+    image: ratecall:local
+    command: ['watch']
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://ratecall:ratecall@db:5432/ratecall
+      PUBLIC_URL: http://localhost:8787
+      SMTP_URL: smtp://mailpit:1025
+      MAIL_FROM: Ratecall <alerts@ratecall.local>
+      WATCH_INTERVAL_MINUTES: '60'
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - '8025:8025'
+
+volumes:
+  pgdata:

@@ -31,7 +31,8 @@ Commands
   version                    Print version and build
 
 Environment: DATABASE_URL, PORT, PUBLIC_URL, SMTP_URL, MAIL_FROM,
-RATECALL_DEMO, WATCH_INTERVAL_MINUTES, WEB_DIST, TRUST_PROXY.`;
+RATECALL_DEMO, WATCH_INTERVAL_MINUTES, WEB_DIST, TRUST_PROXY,
+MIGRATE_ON_START (default true).`;
 
 function findWebDist(config: Config): string | undefined {
   if (config.webDist) return resolve(config.webDist);
@@ -94,6 +95,10 @@ async function main(argv: string[]): Promise<number> {
 
   switch (command) {
     case 'serve': {
+      // Containers start with an up-to-date schema; the advisory lock makes this safe to race.
+      if (config.databaseUrl && process.env.MIGRATE_ON_START !== 'false') {
+        await migrate(config.databaseUrl);
+      }
       const store = await openStore(config);
       const mailer = makeMailer(config);
       const webDist = findWebDist(config);

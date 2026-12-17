@@ -1,0 +1,27 @@
+name: Bug report
+description: Something in Ratecall does not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Page or command
+      placeholder: e.g. /#/case/<id>, or `ratecall-server watch --once`
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown in the site footer and at /api/health.
+      placeholder: v1.0.0 · build 42
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Please remove names, addresses and account numbers before attaching a bill.

@@ -1,0 +1,28 @@
+name: Add or correct a rate case
+description: Tell us about an open rate case Ratecall should track, or a mistake in one it does
+labels: [data]
+body:
+  - type: input
+    id: utility
+    attributes:
+      label: Utility
+    validations:
+      required: true
+  - type: input
+    id: docket
+    attributes:
+      label: Commission and docket number
+      placeholder: e.g. North Carolina Utilities Commission, Docket E-7 Sub 1234
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the docket
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Requested increase, hearing dates, comment deadline, and where you found them.
