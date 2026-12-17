@@ -1,0 +1,15 @@
+{
+  "name": "@ratecall/core",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rate case domain model, bill-impact estimates, bill text parsing and the guided comment builder.",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}
