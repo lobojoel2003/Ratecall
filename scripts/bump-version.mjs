@@ -5,8 +5,8 @@
 //   npm run version:bump -- major        1.0.0 -> 2.0.0
 //   npm run version:bump -- 1.2.0-rc.1   set an exact version
 //
-// Then commit, tag and push; the Release workflow does the rest:
-//   git commit -am "Release v1.0.1" && git tag -a v1.0.1 -m "Ratecall 1.0.1" && git push --follow-tags
+// Then commit and merge to main: the Release workflow sees a version with no
+// tag, runs the checks, creates the tag and publishes the release and image.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
@@ -81,8 +81,8 @@ function main() {
 
   console.log(`Version is now ${version}. Next:
   1. Fill in the ${version} section of CHANGELOG.md
-  2. git commit -am "Release v${version}"
-  3. git tag -a v${version} -m "Ratecall ${version}" && git push --follow-tags`);
+  2. git commit -am "Release v${version}" and merge to main
+  3. The Release workflow tags v${version} and publishes the release and image`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) main();

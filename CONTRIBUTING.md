@@ -76,14 +76,11 @@ version. To release:
 
 1. `npm run version:bump -- patch` (or `minor`, `major`, or an exact version).
 2. Describe the changes in the new section of `CHANGELOG.md`.
-3. Commit, tag and push:
+3. Commit and merge to `main` (`git commit -am "Release v1.0.1"`).
 
-   ```bash
-   git commit -am "Release v1.0.1" && git tag -a v1.0.1 -m "Ratecall 1.0.1" && git push --follow-tags
-   ```
-
-The Release workflow checks that the tag matches `package.json`, runs the full test
-suite, and publishes the GitHub release, its artifacts and the container image.
+The Release workflow sees a version without a tag, runs the full test suite, creates
+the `v1.0.1` tag and publishes the GitHub release, its artifacts and the container
+image. Pushing a matching `v1.0.1` tag yourself works too.
 
 ## Code of conduct
 

@@ -47,7 +47,8 @@ deadline.
   with Postgres, the watcher and Mailpit.
 - **CI/CD**: formatting, lint, typecheck, unit and Postgres integration tests
   with coverage, Playwright journeys on desktop and mobile, image smoke tests,
-  CodeQL, Dependabot, tag-driven releases with checksums and build provenance,
+  CodeQL, Dependabot, releases published automatically for each new version on
+  `main` (or a pushed tag) with checksums and build provenance,
   and automatic deployment of the demo site.
 
 [Unreleased]: https://github.com/lobojoel2003/Ratecall/compare/v1.0.0...HEAD

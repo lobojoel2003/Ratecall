@@ -283,10 +283,12 @@ npm run build && npm run test:e2e
   smoke-tested; Playwright journeys; and a container build that is started and probed.
   CodeQL scans the code and the workflows; Dependabot keeps dependencies current.
 - **Every push to `main`:** the static demo is deployed to GitHub Pages.
-- **Every `v*.*.*` tag:** the checks run again, then a GitHub release is published with
-  the server bundle, the static demo, the scrapers package, `SHA256SUMS` and build
-  provenance, and a multi-arch image is pushed to `ghcr.io/lobojoel2003/ratecall`
-  tagged `1.2.3`, `1.2`, `1` and `latest`.
+- **Every new version on `main`:** when `package.json` carries a version that has no
+  tag yet, the Release workflow runs the checks again, creates the `v1.2.3` tag, and
+  publishes a GitHub release with the server bundle, the static demo, the scrapers
+  package, `SHA256SUMS` and build provenance, plus a multi-arch image on
+  `ghcr.io/lobojoel2003/ratecall` tagged `1.2.3`, `1.2`, `1` and `latest`. Pushing a
+  `v*.*.*` tag by hand does the same.
 - **Versions** follow [Semantic Versioning](https://semver.org/) and every package
   shares one version. **Build numbers** are the CI run number; with the commit they are
   shown in the site footer, at `/api/health`, by `ratecall-server version` and in the
@@ -298,11 +300,8 @@ To cut a release:
 npm run version:bump -- minor
 ```
 
-then fill in the new section of [CHANGELOG.md](CHANGELOG.md), commit, and push a tag:
-
-```bash
-git tag -a v1.1.0 -m "Ratecall 1.1.0" && git push --follow-tags
-```
+then fill in the new section of [CHANGELOG.md](CHANGELOG.md), commit and merge to
+`main`. The release, its tag and the image follow automatically.
 
 ## Contributing
 
